@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE | Premium Auto Detailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #c9ad78;
+  --black: #090909;
+  --panel: #141414;
+  --white: #f4f0e8;
+  --muted: #a19b91;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+a { color:inherit; text-decoration:none; }
+.container { width:90%; max-width:1200px; margin:auto; }
+header {
+  position:absolute; top:0; left:0; width:100%;
+  z-index:10; border-bottom:1px solid #ffffff20;
+}
+.nav {
+  min-height:82px; display:flex; align-items:center;
+  justify-content:space-between;
+}
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px; letter-spacing:5px; color:var(--gold);
+}
+.logo small {
+  display:block; font:9px 'DM Sans',sans-serif;
+  letter-spacing:5px; color:white; text-align:center;
+}
+.nav-links { display:flex; gap:32px; align-items:center; }
+.nav-links a { font-size:12px; color:#ddd; letter-spacing:1px; }
+.nav-links a:hover { color:var(--gold); }
+.nav-cta {
+  border:1px solid var(--gold); padding:12px 19px;
+  color:var(--gold)!important;
+}
+.menu { display:none; background:none; border:0; color:white; font-size:27px; }
+
+.hero {
+  min-height:730px; display:flex; align-items:center;
+  background:
+  linear-gradient(90deg,#080808 5%,#080808d9 42%,#08080830 100%),
+  linear-gradient(0deg,#090909 0%,transparent 30%),
+  url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero-content { max-width:650px; padding-top:90px; }
+.eyebrow {
+  color:var(--gold); font-size:11px;
+  letter-spacing:4px; text-transform:uppercase;
+  margin-bottom:24px;
+}
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,8vw,88px);
+  line-height:1.06; font-weight:500;
+}
+h1 span { color:var(--gold); }
+.hero p {
+  color:#c5c0b8; line-height:1.9;
+  max-width:490px; margin:25px 0 34px; font-size:14px;
+}
+.btn {
+  display:inline-block; padding:16px 25px;
+  background:var(--gold); color:#111;
+  font-size:11px; font-weight:700; letter-spacing:1.5px;
+  transition:.3s;
+}
+.btn:hover { background:#e2c99c; transform:translateY(-3px); }
+.btn-outline {
+  background:transparent; color:var(--gold);
+  border:1px solid var(--gold); margin-left:10px;
+}
+section { padding:105px 0; }
+.section-head { max-width:650px; margin-bottom:48px; }
+.section-head h2 {
+  font:500 clamp(34px,5vw,54px)/1.2 'Playfair Display',serif;
+  margin:12px 0 18px;
+}
+.section-head p { color:var(--muted); font-size:14px; line-height:1.8; }
+.services { background:#101010; }
+.service-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+}
+.service {
+  padding:34px 28px; background:var(--panel);
+  border:1px solid #ffffff12; transition:.3s;
+}
+.service:hover { border-color:var(--gold); transform:translateY(-5px); }
+.service .number { color:var(--gold); font-size:12px; letter-spacing:2px; }
+.service h3 {
+  font:500 25px 'Playfair Display',serif;
+  margin:25px 0 13px;
+}
+.service p { color:var(--muted); font-size:13px; line-height:1.8; }
+.service .more { display:inline-block; color:var(--gold); margin-top:25px; font-size:11px; letter-spacing:1px; }
+
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; gap:65px;
+}
+.about-img {
+  min-height:480px;
+  background:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85') center/cover;
+}
+.about-copy h2 {
+  font:500 clamp(35px,5vw,55px)/1.2 'Playfair Display',serif;
+  margin:15px 0 22px;
+}
+.about-copy p { color:var(--muted); font-size:14px; line-height:1.9; margin-bottom:18px; }
+.gold-line { width:65px; height:2px; background:var(--gold); margin:25px 0; }
+
+.packages { background:#101010; }
+.package-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.package {
+  padding:35px 28px; background:#181818;
+  border:1px solid #ffffff15;
+}
+.package.featured { border-color:var(--gold); }
+.package h3 { font:26px 'Playfair Display',serif; margin:20px 0 12px; }
+.package p { color:var(--muted); font-size:13px; line-height:1.8; }
+.package ul { list-style:none; margin:25px 0; }
+.package li { color:#ddd; font-size:12px; padding:11px 0; border-bottom:1px solid #ffffff12; }
+.package li:before { content:"✦"; color:var(--gold); margin-right:10px; }
+
+.gallery-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+}
+.gallery-grid img {
+  width:100%; height:260px; object-fit:cover;
+  filter:brightness(.8); transition:.4s;
+}
+.gallery-grid img:hover { filter:brightness(1); transform:scale(1.02); }
+
+.cta {
+  text-align:center;
+  background:linear-gradient(#080808c9,#080808e8),
+  url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.cta h2 {
+  font:500 clamp(38px,6vw,65px) 'Playfair Display',serif;
+  margin:15px auto 20px; max-width:750px;
+}
+.cta p { color:#c5c0b8; margin-bottom:30px; font-size:14px; }
+
+footer { padding:35px 0; border-top:1px solid #ffffff18; }
+.footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+footer p { color:var(--muted); font-size:11px; }
+
+.whatsapp {
+  position:fixed; bottom:22px; right:22px; z-index:20;
+  background:#25d366; color:#07170c; padding:15px 20px;
+  border-radius:40px; font-size:12px; font-weight:700;
+  box-shadow:0 5px 25px #0008;
+}
+
+.reveal { opacity:0; transform:translateY(25px); transition:opacity .8s,transform .8s; }
+.reveal.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:800px) {
+  .menu { display:block; }
+  .nav-links {
+    display:none; position:absolute; top:82px; left:0; width:100%;
+    padding:25px 5%; background:#101010;
+    flex-direction:column; align-items:flex-start; gap:25px;
+  }
+  .nav-links.open { display:flex; }
+  .hero { min-height:680px; background-position:58% center; }
+  .hero-content { padding-top:100px; }
+  .service-grid,.package-grid { grid-template-columns:1fr; }
+  .about-grid { grid-template-columns:1fr; gap:30px; }
+  .about-img { min-height:320px; }
+  .gallery-grid { grid-template-columns:1fr 1fr; }
+  .gallery-grid img { height:180px; }
+  .footer-inner { flex-direction:column; text-align:center; }
+  .btn-outline { margin:12px 0 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">LUXE<small>AUTO DETAILING</small></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#services">SERVICES</a>
+      <a href="#about">ABOUT</a>
+      <a href="#packages">PACKAGES</a>
+      <a href="#gallery">GALLERY</a>
+      <a class="nav-cta" href="#contact">BOOK NOW</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">THE ART OF AUTOMOTIVE PERFECTION</div>
+      <h1>Beyond Clean.<br><span>Pure Luxury.</span></h1>
+      <p>Premium automotive detailing crafted for those who appreciate every detail. Restore the brilliance. Protect the finish. Experience the difference.</p>
+      <a class="btn" href="#packages">EXPLORE OUR SERVICES</a>
+      <a class="btn btn-outline" href="#contact">GET IN TOUCH</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">WHAT WE DO</div>
+      <h2>Detailing Without Compromise.</h2>
+      <p>From deep interior care to advanced exterior protection, every service is designed to bring out the best in your vehicle.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service reveal">
+        <span class="number">01 / PROTECTION</span>
+        <h3>Ceramic Coating</h3>
+        <p>Premium paint protection designed to enhance gloss and make maintenance easier.</p>
+        <a class="more" href="#contact">ENQUIRE NOW →</a>
+      </article>
+      <article class="service reveal">
+        <span class="number">02 / RESTORATION</span>
+        <h3>Paint Correction</h3>
+        <p>Refine the paintwork and improve the appearance of swirl marks and light defects.</p>
+        <a class="more" href="#contact">ENQUIRE NOW →</a>
+      </article>
+      <article class="service reveal">
+        <span class="number">03 / INTERIOR</span>
+        <h3>Deep Cleaning</h3>
+        <p>Detailed interior cleaning for seats, carpets, panels and hard-to-reach areas.</p>
+        <a class="more" href="#contact">ENQUIRE NOW →</a>
+      </article>
+      <article class="service reveal">
+        <span class="number">04 / EXTERIOR</span>
+        <h3>Exterior Detailing</h3>
+        <p>Careful exterior treatment to refresh your vehicle's overall appearance.</p>
+        <a class="more" href="#contact">ENQUIRE NOW →</a>
+      </article>
+      <article class="service reveal">
+        <span class="number">05 / FINISH</span>
+        <h3>Premium Polishing</h3>
+        <p>Enhance paint clarity and achieve a refined, glossy finish.</p>
+        <a class="more" href="#contact">ENQUIRE NOW →</a>
+      </article>
+      <article class="service reveal">
+        <span class="number">06 / COMPLETE CARE</span>
+        <h3>Full Detailing</h3>
+        <p>A comprehensive detailing experience for both interior and exterior surfaces.</p>
+        <a class="more" href="#contact">ENQUIRE NOW →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal"></div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">THE LUXE EXPERIENCE</div>
+      <h2>Every Detail Matters.</h2>
+      <div class="gold-line"></div>
+      <p>At LUXE AUTO DETAILING, we believe a vehicle deserves more than an ordinary wash. It deserves thoughtful care and attention to every surface.</p>
+      <p>Our detailing approach focuses on quality workmanship, careful processes and results that let your vehicle shine with confidence.</p>
+      <a class="btn" href="#contact">DISCOVER LUXE</a>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">OUR PACKAGES</div>
+      <h2>Choose Your Experience.</h2>
+      <p>Explore our detailing options. Contact us for vehicle-specific recommendations and quotations.</p>
+    </div>
+    <div class="package-grid">
+      <article class="package reveal">
+        <div class="eyebrow">01 / ESSENTIAL</div>
+        <h3>Essential Care</h3>
+        <p>For regular vehicle care and a refreshed appearance.</p>
+        <ul><li>Exterior wash</li><li>Interior vacuum</li><li>Surface wipe-down</li><li>Tyre dressing</li></ul>
+        <a class="btn btn-outline" href="#contact">ENQUIRE</a>
+      </article>
+      <article class="package featured reveal">
+        <div class="eyebrow">02 / SIGNATURE</div>
+        <h3>Signature Detail</h3>
+        <p>A more thorough treatment for your vehicle inside and out.</p>
+        <ul><li>Everything in Essential</li><li>Interior deep cleaning</li><li>Paint enhancement</li><li>Premium finishing</li></ul>
+        <a class="btn" href="#contact">ENQUIRE</a>
+      </article>
+      <article class="package reveal">
+        <div class="eyebrow">03 / EXCLUSIVE</div>
+        <h3>Ultimate Protection</h3>
+        <p>Advanced care focused on paint refinement and protection.</p>
+        <ul><li>Paint inspection</li><li>Paint correction assessment</li><li>Ceramic coating options</li><li>Aftercare guidance</li></ul>
+        <a class="btn btn-outline" href="#contact">ENQUIRE</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE DETAILING GALLERY</div>
+      <h2>Crafted To Impress.</h2>
+      <p>A glimpse into the world of automotive detailing.</p>
+    </div>
+    <div class="gallery-grid">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Luxury car">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Sports car">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Car exterior">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80" alt="Car detailing">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Luxury vehicle">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=800&q=80" alt="Automotive finish">
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <div class="eyebrow">YOUR VEHICLE DESERVES LUXE</div>
+    <h2>Ready For A Different Kind Of Shine?</h2>
+    <p>Get in touch with us to discuss your vehicle's detailing needs.</p>
+    <a class="btn" href="https://wa.me/601153045041" target="_blank" rel="noopener">BOOK VIA WHATSAPP</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="logo" href="#">LUXE<small>AUTO DETAILING</small></a>
+    <p>DEMO WEBSITE · © <span id="year"></span> LUXE AUTO DETAILING</p>
+    <p>CRAFTED WITH PRECISION.</p>
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/601153045041" target="_blank" rel="noopener">WhatsApp Us ↗</a>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
