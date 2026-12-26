@@ -1,1 +1,2 @@
 # Luxe-detailing
+Luxe Detailing
